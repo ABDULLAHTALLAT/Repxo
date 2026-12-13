@@ -95,6 +95,31 @@
     </div>
 </section>
 
+{{-- ===================== TOUR ===================== --}}
+<section class="sec sec-tint" id="tour">
+    <div class="wrap">
+        <div class="sec-head">
+            <span class="kicker">{{ $t['tour']['kicker'] }}</span>
+            <h2>{{ $t['tour']['title'] }}</h2>
+        </div>
+        @foreach($t['tour']['items'] as $i => [$ico, $name, $desc, $panel, $rows])
+            <div class="tour-row {{ $i % 2 ? 'flip' : '' }} reveal">
+                <div class="tour-copy">
+                    <span class="tour-ico"><i class="bi {{ $ico }}"></i></span>
+                    <h3>{{ $name }}</h3>
+                    <p>{{ $desc }}</p>
+                </div>
+                <div class="panel" aria-hidden="true">
+                    <div class="panel-head"><i></i><i></i><i></i><b>{{ $panel }}</b></div>
+                    @foreach($rows as [$a, $b])
+                        <div class="panel-row"><span>{{ $a }}</span><em>{{ $b }}</em></div>
+                    @endforeach
+                </div>
+            </div>
+        @endforeach
+    </div>
+</section>
+
 {{-- ===================== FEATURES ===================== --}}
 <section class="sec sec-dark" id="features">
     <div class="wrap">
