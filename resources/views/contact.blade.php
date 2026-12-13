@@ -1,5 +1,5 @@
 @php
-    /* REPXO — Contact page (EN default / AR). Copy: lang/*/site.php → contact */
+    /* REPXO — Contact page (EN default / AR). Copy: lang/en|ar/site.php, key "contact" */
     $s = trans('site');
     $c = $s['contact'];
     $isAr = app()->getLocale() === 'ar';
