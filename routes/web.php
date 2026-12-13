@@ -7,6 +7,8 @@ use Illuminate\Support\Facades\Route;
 
 // Public landing page (EN/AR) + SEO files
 Route::get('/', fn () => view('landing'))->name('home');
+Route::view('/about', 'about')->name('about');
+Route::view('/contact', 'contact')->name('contact');
 Route::get('/sitemap.xml', [\App\Http\Controllers\SeoController::class, 'sitemap'])->name('sitemap');
 Route::get('/lang/{lang}', function (string $lang) {
     session(['lang' => $lang === 'en' ? 'en' : 'ar']);
