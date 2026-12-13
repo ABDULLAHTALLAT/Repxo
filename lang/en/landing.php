@@ -104,4 +104,14 @@ return [
             ['bi-heart-pulse', 'Body analysis that turns into a plan', 'Enter height, weight and measurements. REPXO calculates the numbers and builds a workout and diet plan around them.', 'Body analysis', [['BMI', '23.4'], ['Daily calories', '2,450 kcal'], ['Ideal weight', '72 kg']]],
         ],
     ],
+    'audience' => [
+        'kicker' => 'Who it is for',
+        'title' => 'One system, four happier people',
+        'items' => [
+            ['bi-building', 'Gym owners', 'See revenue, attendance and expiring subscriptions at a glance, and run the gym without living in spreadsheets.'],
+            ['bi-person-arms-up', 'Coaches', 'Build video workout plans once and assign them to members, with classes and fees tracked for you.'],
+            ['bi-person-badge', 'Reception staff', 'Check members in with a scan, take payments, sell products and register new members in a few clicks.'],
+            ['bi-person-heart', 'Members', 'Carry the QR card, workouts, class bookings and diet plan on a phone, in their own language.'],
+        ],
+    ],
 ];
