@@ -52,9 +52,15 @@ Requirements: PHP 8.2+ and Composer.
 
 > Change these passwords before going live.
 
-## Public landing page
+## Public pages
 
-`/` is a bilingual landing page (EN default, `/?lang=ar` for Arabic) that explains the system and how to use it.
+| Page | EN | AR |
+|---|---|---|
+| Home (landing) | `/` | `/?lang=ar` |
+| About | `/about` | `/about?lang=ar` |
+| Contact | `/contact` | `/contact?lang=ar` |
+
+The home page explains the system and how to use it; the FAQ is an accordion where only one answer is open at a time (the first by default). A floating WhatsApp button (+20 122 544 7438) is on every public page, and the contact form hands the message over to WhatsApp or email without storing anything.
 It ships with full SEO and GEO: meta description, canonical + hreflang, Open Graph / Twitter cards, JSON-LD
 (Organization, WebSite, SoftwareApplication, FAQPage), geo meta tags (Cairo, Egypt), `robots.txt`, `/sitemap.xml`,
 a web manifest and `public/llms.txt` for AI search engines. Copy lives in `lang/en/landing.php` and `lang/ar/landing.php`.
