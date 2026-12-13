@@ -42,7 +42,7 @@ composer gym        # .env, key, SQLite, migrations and demo data
 php artisan serve   # http://127.0.0.1:8000
 ```
 
-Requirements: PHP 8.2+ and Composer.
+Requirements: PHP 8.2+ and Composer (works on PHP 8.2; no PHP 8.3-only dev tools required).
 
 | Role | Username | Password | Area |
 |---|---|---|---|
