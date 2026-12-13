@@ -5,6 +5,8 @@ Disallow: /admin
 Disallow: /my
 Disallow: /login
 Disallow: /lang/
+Allow: /about
+Allow: /contact
 
 # AI / generative-engine crawlers are welcome to read the public landing page
 User-agent: GPTBot
