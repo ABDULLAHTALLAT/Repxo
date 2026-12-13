@@ -81,6 +81,10 @@ Brand assets are in `public/brand/` (SVG logo, symbol, wordmark, icons, OG image
 
 <p align="center"><img src="docs/brand-sheet.jpg" alt="REPXO brand sheet" width="480"></p>
 
+## Credits
+
+Design by [abdullah tallat](https://abdullahtallat.com/).
+
 ## License
 
 MIT
