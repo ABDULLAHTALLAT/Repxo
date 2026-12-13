@@ -3,6 +3,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="REPXO admin dashboard: members, QR attendance, subscriptions, billing, classes, workouts, nutrition and store.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="author" content="{{ config('gym.designer') }}">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'لوحة التحكم') — {{ config('gym.name') }}</title>
     <x-brand-head />
