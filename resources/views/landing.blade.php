@@ -171,6 +171,28 @@
     </div>
 </section>
 
+{{-- ===================== BILINGUAL ===================== --}}
+<section class="sec sec-dark" id="bilingual">
+    <div class="wrap bi-grid">
+        <div>
+            <span class="kicker">{{ $t['bilingual']['kicker'] }}</span>
+            <h2>{{ $t['bilingual']['title'] }}</h2>
+            <p class="bi-text">{{ $t['bilingual']['text'] }}</p>
+        </div>
+        <div class="bi-cards" aria-hidden="true">
+            @foreach(['en_card' => 'en', 'ar_card' => 'ar'] as $key => $code)
+                @php [$name, $hello, $sub, $dir] = $t['bilingual'][$key]; @endphp
+                <div class="bi-card" dir="{{ strtolower($dir) }}" lang="{{ $code }}">
+                    <span class="bi-tag">{{ $name }} · {{ $dir }}</span>
+                    <strong>{{ $hello }}</strong>
+                    <p>{{ $sub }}</p>
+                    <div class="bi-chip"><i class="bi bi-qr-code"></i> GP-7K2Q9</div>
+                </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+
 {{-- ===================== HOW ===================== --}}
 <section class="sec sec-tint" id="how">
     <div class="wrap">
