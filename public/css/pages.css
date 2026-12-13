@@ -79,3 +79,17 @@ a.ccard:hover { transform: translateY(-4px); border-color: var(--ink); box-shado
 .btn-wa { background: #25D366; color: #06240f; }
 .btn-wa:hover { background: #3ee37c; }
 .quick { margin-top: 1.2rem; }
+
+/* ---- Floating WhatsApp + credit ---- */
+.wa-float { position: fixed; inset-inline-end: 20px; bottom: 20px; z-index: 60; display: flex; align-items: center; gap: .6rem; background: #25D366; color: #fff; height: 60px; min-width: 60px; padding: 0 1rem; border-radius: 999px; font-size: 1.9rem; box-shadow: 0 12px 30px rgba(37,211,102,.45); transition: transform .2s; }
+.wa-float:hover { transform: translateY(-3px) scale(1.04); }
+.wa-float::before { content: ''; position: absolute; inset: 0; border-radius: inherit; border: 2px solid #25D366; animation: wa-pulse 2.2s infinite; }
+@keyframes wa-pulse { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(1.5); opacity: 0; } }
+.wa-float i { margin-inline: auto; line-height: 1; }
+.wa-tip { display: none; font: 700 .95rem var(--body); white-space: nowrap; }
+@media (min-width: 900px) { .wa-float:hover .wa-tip { display: inline; } .wa-float:hover i { margin: 0; } }
+.credit { font-weight: 600; }
+.credit-link { color: var(--lime); font-weight: 800; border-bottom: 1px dashed rgba(184,245,0,.6); }
+.credit-link:hover { border-bottom-style: solid; }
+.foot-in a i { margin-inline-end: .35rem; color: var(--lime); }
+.skip { display: inline-block; }
