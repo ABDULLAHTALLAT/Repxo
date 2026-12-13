@@ -10,7 +10,7 @@
         'phone' => ['+20 122 544 7438', $wa, true],
         'email' => [config('gym.email'), 'mailto:'.config('gym.email'), true],
         'site' => ['abdullahtallat.com', config('gym.designer_url'), true],
-        'geo' => [$c['cards'][3][1], null, false],
+        'geo' => [$isAr ? 'القاهرة، مصر' : 'Cairo, Egypt', null, false],
     ];
     $seo = [
         'page' => 'contact', 'title' => $c['meta']['title'], 'description' => $c['meta']['description'], 'keywords' => $c['meta']['keywords'],

@@ -43,7 +43,7 @@ return [
             ['bi-whatsapp', 'WhatsApp', 'The fastest way to reach us', 'phone'],
             ['bi-envelope-at', 'Email', 'For longer questions', 'email'],
             ['bi-globe2', 'Website', 'See more work and projects', 'site'],
-            ['bi-geo-alt', 'Location', 'Cairo, Egypt', 'geo'],
+            ['bi-geo-alt', 'Location', 'Where we are based', 'geo'],
         ],
         'form' => ['title' => 'Send us a message', 'sub' => 'Fill in the form and choose where to send it. Your message opens ready to send.', 'name' => 'Your name', 'phone' => 'Phone / WhatsApp', 'gym' => 'Gym name', 'topic' => 'I need help with', 'topics' => ['A demo of REPXO', 'Setting up REPXO', 'A custom feature', 'Something else'], 'message' => 'Your message', 'whatsapp' => 'Send on WhatsApp', 'email' => 'Send by email', 'required' => 'Please enter your name and message first.', 'note' => 'Nothing is stored on a server. The button opens WhatsApp or your email app with the text filled in.', 'subject' => 'REPXO inquiry', 'tpl' => ['Name', 'Phone', 'Gym', 'Topic']],
         'quick' => ['title' => 'Before you write', 'items' => [['Is REPXO free?', 'Yes, it is open source under the MIT license.'], ['Can you help me install it?', 'Yes, message us on WhatsApp and we will guide you.'], ['Do you build custom features?', 'Tell us what your gym needs and we will discuss it.']]],
