@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR demo — REPXO</title>
+<link rel="icon" type="image/svg+xml" href="brand/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="css/gym.css" rel="stylesheet">
+<style>.wrap{max-width:1100px;margin:0 auto;padding:1.2rem}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="page-head"><div><h1>تجربة كود QR والمسح</h1><div class="sub">صفحة تجريبية مستقلة (بدون سيرفر): كل مشترك له كود مختلف عشوائي — وجّه الكاميرا على أي بطاقة أو اطبعها</div></div>
+    <button class="btn btn-outline-dark" id="reset"><i class="bi bi-arrow-repeat"></i> أكواد جديدة</button></div>
+
+  <div class="cards-grid mb-4" id="cards"></div>
+
+  <div class="row g-3">
+    <div class="col-lg-5">
+      <div class="checkin">
+        <div class="fw-bold mb-1"><i class="bi bi-qr-code-scan"></i> مسح كود المشترك</div>
+        <div class="small opacity-75 mb-3">المسح الأول = حضور · المسح الثاني (بعد 10 ثواني في التجربة) = انصراف</div>
+        <div id="camWrap" class="cam-wrap"><video id="scanVideo" muted playsinline></video><div class="cam-frame"><i></i><i></i><i></i><i></i></div><div class="cam-idle"><i class="bi bi-camera-video"></i></div></div>
+        <div id="camMsg" class="small text-lime mt-2"></div>
+        <div class="d-flex gap-2 mt-2">
+          <button type="button" id="camStart" class="btn btn-primary flex-grow-1"><i class="bi bi-camera"></i> تشغيل الكاميرا</button>
+          <button type="button" id="camStop" class="btn btn-outline-light flex-grow-1 d-none"><i class="bi bi-stop-circle"></i> إيقاف الكاميرا</button>
+        </div>
+        <form id="manualForm" class="mt-3" autocomplete="off"><label class="small opacity-75 mb-1">أو الصق/اكتب الكود</label>
+          <div class="input-group"><input id="manualCode" class="form-control" placeholder="GP-XXXXXXXXXXXXXXXX"><button class="btn btn-light">تسجيل</button></div></form>
+      </div>
+      <div id="scanResult" class="mt-3"></div>
+    </div>
+    <div class="col-lg-7" id="logWrap"></div>
+  </div>
+</div>
+<script src="js/vendor/qrcode.js"></script>
+<script src="js/vendor/jsQR.js"></script>
+<script src="js/qr-render.js"></script>
+<script>
+/* ===== سيرفر وهمي داخل الصفحة (للتجربة فقط) ===== */
+var ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function newToken() { var b = new Uint8Array(16); crypto.getRandomValues(b); return 'GP-' + Array.prototype.map.call(b, function (x) { return ALPHA[x % 32]; }).join(''); }
+var NAMES = [['محمد علي', 'GYM00001'], ['سارة أحمد', 'GYM00002'], ['كريم حسن', 'GYM00003']];
+var members = JSON.parse(localStorage.getItem('demoMembers') || 'null');
+function init(force) {
+  if (!members || force) { members = NAMES.map(function (n) { return { name: n[0], code: n[1], qr_token: newToken() }; }); localStorage.setItem('demoMembers', JSON.stringify(members)); logs = []; }
+}
+var logs = [];
+init(false);
+function fmt(d) { return d.toLocaleTimeString('en', { hour: '2-digit', minute: '2-digit' }); }
+function drawCards() {
+  document.getElementById('cards').innerHTML = members.map(function (m) {
+    return '<div class="id-card"><div class="id-top"><img src="brand/logo-light.svg" alt="REPXO"></div><div class="id-name">' + m.name + '</div><div class="id-code">' + m.code +
+      '</div><div class="id-qr"><div data-qr="' + m.qr_token + '"></div></div><div class="id-token" dir="ltr">' + m.qr_token + '</div></div>';
+  }).join('');
+  document.querySelectorAll('[data-qr]').forEach(function (el) { var q = qrcode(0, 'M'); q.addData(el.getAttribute('data-qr')); q.make(); el.innerHTML = q.createSvgTag({ cellSize: 8, margin: 0, scalable: true }); el.querySelector('svg').setAttribute('width', '100%'); el.querySelector('svg').setAttribute('height', '100%'); });
+}
+function logHtml() {
+  var rows = logs.slice().reverse().map(function (l) {
+    var mins = l.out ? Math.round((l.out - l.in) / 60000) : null;
+    return '<tr><td><b>' + l.m.name + '</b> <code>' + l.m.code + '</code></td><td>' + fmt(l.in) + '</td><td>' + (l.out ? fmt(l.out) : '<span class="badge-soft info">داخل الصالة</span>') + '</td><td>' + (mins === null ? '—' : Math.floor(mins / 60) + ':' + String(mins % 60).padStart(2, '0')) + '</td></tr>';
+  }).join('') || '<tr><td colspan="4"><div class="empty"><i class="bi bi-door-closed"></i>لا يوجد حضور بعد</div></td></tr>';
+  return '<div class="card"><div class="table-responsive"><table class="table align-middle"><thead><tr><th>المشترك</th><th>حضور</th><th>انصراف</th><th>المدة</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>';
+}
+function J(o, s) { return new Response(JSON.stringify(o), { status: s || 200, headers: { 'Content-Type': 'application/json' } }); }
+window.fetch = function (url, opt) {
+  if (!opt || opt.method !== 'POST') return Promise.resolve(new Response('<div id="logWrap">' + logHtml() + '</div>'));
+  var code = JSON.parse(opt.body).code.trim(), m = members.filter(function (x) { return x.qr_token === code || x.code === code; })[0];
+  if (!m) return Promise.resolve(J({ ok: false, action: 'unknown', message: 'لم يتم العثور على مشترك بهذا الكود أو الرقم' }, 422));
+  var info = { name: m.name, code: m.code, ends_at: '2026/12/01', days_left: 28, sell_url: '#', profile_url: '#' };
+  var open = logs.filter(function (l) { return l.m === m && !l.out; })[0], now = new Date();
+  if (open) {
+    if (now - open.in < 10000) return Promise.resolve(J({ ok: false, action: 'duplicate', message: 'تم تسجيل حضور ' + m.name + ' للتو', member: info, time: fmt(open.in) }, 422));
+    open.out = now; return Promise.resolve(J({ ok: true, action: 'out', message: 'تم تسجيل انصراف ' + m.name, member: info, time: fmt(now), minutes: Math.round((now - open.in) / 60000) }));
+  }
+  logs.push({ m: m, in: now }); return Promise.resolve(J({ ok: true, action: 'in', message: 'تم تسجيل حضور ' + m.name, member: info, time: fmt(now) }));
+};
+document.getElementById('reset').onclick = function () { init(true); drawCards(); document.getElementById('logWrap').innerHTML = logHtml(); };
+drawCards(); document.getElementById('logWrap').innerHTML = logHtml();
+window.SCAN_CFG = { url: '/demo/scan', csrf: 'demo', t_stayed: 'مدة الزيارة', t_until: 'الاشتراك حتى', t_days: 'يوم', t_sell: 'بيع منتجات', t_profile: 'الملف', t_neterr: 'تعذر الاتصال', t_nocam: 'الكاميرا غير مدعومة — اكتب الكود يدويًا', t_camdenied: 'تعذر تشغيل الكاميرا — اسمح بالوصول للكاميرا (يتطلب https أو localhost)' };
+</script>
+<script src="js/scanner.js"></script>
+</body>
+</html>
