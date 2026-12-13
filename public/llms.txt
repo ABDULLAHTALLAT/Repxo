@@ -24,6 +24,12 @@
 composer install && composer gym && php artisan serve
 
 ## Pages
-- Landing page (EN): /
-- Landing page (AR): /?lang=ar
+- Home (EN): /  ·  Home (AR): /?lang=ar
+- About: /about  ·  /about?lang=ar
+- Contact: /contact  ·  /contact?lang=ar
 - Sitemap: /sitemap.xml
+
+## Contact & credits
+- WhatsApp: +20 122 544 7438 (https://wa.me/201225447438)
+- Email: tallata363@gmail.com
+- Design: abdullah tallat — https://abdullahtallat.com/
