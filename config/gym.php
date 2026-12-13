@@ -4,6 +4,11 @@ return [
     'name' => 'REPXO',
     'tagline' => 'Smart gym management system',
     'github' => 'https://github.com/ABDULLAHTALLAT/Repxo',
+    'whatsapp' => '201225447438',          // international format, no + (wa.me)
+    'phone' => '01225447438',
+    'email' => 'tallata363@gmail.com',
+    'designer' => 'abdullah tallat',
+    'designer_url' => 'https://abdullahtallat.com/',
     'currency' => 'ج.م',
     'timezone' => 'Africa/Cairo',
 
