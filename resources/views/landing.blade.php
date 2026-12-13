@@ -139,6 +139,21 @@
     </div>
 </section>
 
+{{-- ===================== AUDIENCE ===================== --}}
+<section class="sec" id="audience">
+    <div class="wrap">
+        <div class="sec-head">
+            <span class="kicker">{{ $t['audience']['kicker'] }}</span>
+            <h2>{{ $t['audience']['title'] }}</h2>
+        </div>
+        <div class="aud-grid">
+            @foreach($t['audience']['items'] as $i => [$ico, $name, $desc])
+                <article class="aud reveal" style="--d:{{ $i * 70 }}ms"><i class="bi {{ $ico }}"></i><h3>{{ $name }}</h3><p>{{ $desc }}</p></article>
+            @endforeach
+        </div>
+    </div>
+</section>
+
 {{-- ===================== IMPACT ===================== --}}
 <section class="sec" id="impact">
     <div class="wrap">
