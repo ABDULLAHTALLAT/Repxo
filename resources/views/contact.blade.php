@@ -45,12 +45,13 @@
             <div class="contact-cards">
                 @foreach($c['cards'] as $i => [$ico, $name, $desc, $key])
                     @php [$text, $href, $ext] = $values[$key]; @endphp
-                    <{{ $href ? 'a href='.$href.($ext ? ' target=_blank rel=noopener' : '') : 'div' }} class="ccard reveal {{ $key === 'phone' ? 'ccard-wa' : '' }}" style="--d:{{ $i * 70 }}ms">
+                    @php $tag = $href ? 'a' : 'div'; @endphp
+                    <{{ $tag }} @if($href) href="{{ $href }}" @if($ext) target="_blank" rel="noopener" @endif @endif class="ccard reveal {{ $key === 'phone' ? 'ccard-wa' : '' }}" style="--d:{{ $i * 70 }}ms">
                         <span class="ccard-ico"><i class="bi {{ $ico }}"></i></span>
                         <h3>{{ $name }}</h3>
                         <p>{{ $desc }}</p>
                         <b dir="ltr">{{ $text }}</b>
-                    </{{ $href ? 'a' : 'div' }}>
+                    </{{ $tag }}>
                 @endforeach
             </div>
         </div>
