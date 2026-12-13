@@ -228,6 +228,22 @@
     </div>
 </section>
 
+{{-- ===================== SECURITY / STACK ===================== --}}
+<section class="sec" id="trust">
+    <div class="wrap">
+        <div class="sec-head">
+            <span class="kicker">{{ $t['security']['kicker'] }}</span>
+            <h2>{{ $t['security']['title'] }}</h2>
+        </div>
+        <div class="aud-grid">
+            @foreach($t['security']['items'] as $i => [$ico, $name, $desc])
+                <article class="aud reveal" style="--d:{{ $i * 70 }}ms"><i class="bi {{ $ico }}"></i><h3>{{ $name }}</h3><p>{{ $desc }}</p></article>
+            @endforeach
+        </div>
+        <div class="stack"><b>{{ $t['security']['stack_title'] }}</b>@foreach($t['security']['stack'] as $x)<span>{{ $x }}</span>@endforeach</div>
+    </div>
+</section>
+
 {{-- ===================== FAQ ===================== --}}
 <section class="sec" id="faq">
     <div class="wrap faq-wrap">
@@ -237,7 +253,7 @@
         </div>
         <div class="faq">
             @foreach($t['faq']['items'] as $i => [$q, $a])
-                <details {{ $i === 0 ? 'open' : '' }}><summary>{{ $q }}</summary><p>{{ $a }}</p></details>
+                <details name="faq" {{ $i === 0 ? 'open' : '' }}><summary>{{ $q }}</summary><p>{{ $a }}</p></details>
             @endforeach
         </div>
     </div>
@@ -250,7 +266,7 @@
         <p>{{ $t['cta']['text'] }}</p>
         <div class="cta-row center">
             <a href="{{ $cta }}" class="btn btn-ink btn-lg">{{ $t['cta']['primary'] }} <i class="bi bi-arrow-right-short arrow"></i></a>
-            <a href="{{ $repo }}" class="btn btn-outline-ink btn-lg" rel="noopener" target="_blank"><i class="bi bi-github"></i> {{ $t['cta']['secondary'] }}</a>
+            <a href="{{ route('contact') }}" class="btn btn-outline-ink btn-lg"><i class="bi bi-chat-dots"></i> {{ trans('site.nav.contact') }}</a>
         </div>
     </div>
 </section>
