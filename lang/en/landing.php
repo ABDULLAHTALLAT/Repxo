@@ -121,4 +121,16 @@ return [
         'en_card' => ['English', 'Welcome back', 'Your subscription is active', 'LTR'],
         'ar_card' => ['العربية', 'أهلاً بعودتك', 'اشتراكك ساري', 'RTL'],
     ],
+    'security' => [
+        'kicker' => 'Trust',
+        'title' => 'Your gym’s data stays yours',
+        'items' => [
+            ['bi-shield-lock', 'Unguessable QR codes', 'Each member’s code is random, so nobody can guess or forge another member’s card.'],
+            ['bi-person-lock', 'Role-based access', 'Admin, reception and member accounts only see what they should.'],
+            ['bi-hdd-network', 'Self-hosted', 'Run REPXO on your own server. No third party holds your member list.'],
+            ['bi-key', 'Laravel security basics', 'Hashed passwords, CSRF protection and validated forms come built in.'],
+        ],
+        'stack_title' => 'Built with',
+        'stack' => ['Laravel 12', 'PHP 8.2+', 'SQLite / MySQL', 'Bootstrap 5', 'Chart.js'],
+    ],
 ];
