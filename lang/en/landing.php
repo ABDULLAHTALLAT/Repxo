@@ -95,4 +95,13 @@ return [
     ],
     'cta' => ['title' => 'Ready to run a smarter gym?', 'text' => 'Sign in to the demo, scan your first QR code and see the whole system in minutes.', 'primary' => 'Open the dashboard', 'secondary' => 'View on GitHub'],
     'footer' => ['tag' => 'Smart gym management — QR check-in, memberships, billing, workouts and nutrition.', 'rights' => 'All rights reserved.', 'lang' => 'عربي', 'built' => 'Made in Egypt for gyms everywhere.', 'links' => 'Links'],
+    'tour' => [
+        'kicker' => 'Inside REPXO',
+        'title' => 'See the system at work',
+        'items' => [
+            ['bi-qr-code-scan', 'The front desk, without the queue', 'Reception scans a member’s QR code and the system answers instantly: active or expired, which plan, and how many days are left.', 'Reception desk', [['Omar S.', 'Checked in'], ['Nour A.', 'Checked out · 1h 12m'], ['Karim M.', 'Subscription expired']]],
+            ['bi-play-circle', 'Workouts that live in the member’s pocket', 'Coaches build plans day by day with video for every exercise. Members tick off sets as they train.', 'Workout player', [['Barbell squat', '4 × 10'], ['Bench press', '4 × 8'], ['Plank', '3 × 45s']]],
+            ['bi-heart-pulse', 'Body analysis that turns into a plan', 'Enter height, weight and measurements. REPXO calculates the numbers and builds a workout and diet plan around them.', 'Body analysis', [['BMI', '23.4'], ['Daily calories', '2,450 kcal'], ['Ideal weight', '72 kg']]],
+        ],
+    ],
 ];
