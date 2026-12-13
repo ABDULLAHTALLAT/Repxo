@@ -1,0 +1,29 @@
+# REPXO
+
+> REPXO is a free, open-source gym management system built with Laravel 12. It covers QR check-in/out, members and subscriptions, billing, coaches, group classes and private sessions, video workout plans, nutrition and body analysis, a pro shop, and a member portal. The interface is bilingual: English (default) and Arabic (RTL).
+
+## Key facts
+- Type: web application (self-hosted), PHP 8.2+, Laravel 12, SQLite by default, MySQL supported
+- Languages: English (default), Arabic
+- Roles: admin, reception staff, member
+- License: MIT
+- Repository: https://github.com/ABDULLAHTALLAT/Repxo
+- Region focus: Egypt and the Arabic-speaking world (currency EGP by default, timezone Africa/Cairo, configurable)
+
+## Modules
+- Dashboard and revenue analytics
+- QR attendance: each member has a unique unguessable QR code; first scan = check-in, second = check-out with visit duration
+- Members, plans, subscriptions, payments
+- Coaches, group classes with bookings, private sessions
+- Exercise library with video, workout plans, member workout player
+- Nutrition: body assessment (BMI, body fat, BMR/TDEE, ideal weight), body avatar, generated workout and diet plans
+- Store: products, orders, sales reports
+- Member portal at /my (card, workouts, classes, diet, body)
+
+## Quick start
+composer install && composer gym && php artisan serve
+
+## Pages
+- Landing page (EN): /
+- Landing page (AR): /?lang=ar
+- Sitemap: /sitemap.xml
