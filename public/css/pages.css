@@ -53,3 +53,29 @@
 .designer-card img { border-radius: 22px; margin-bottom: .6rem; }
 .designer-card b { font-family: var(--display); font-size: 1.5rem; }
 .designer-card span { color: var(--lime); font-weight: 700; }
+
+/* ---- Contact ---- */
+.contact-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; }
+.ccard { display: block; background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 1.7rem; transition: transform .2s, border-color .2s, box-shadow .2s; }
+a.ccard:hover { transform: translateY(-4px); border-color: var(--ink); box-shadow: 0 18px 40px rgba(13,15,13,.08); }
+.ccard-ico { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 15px; background: var(--ink); color: var(--lime); font-size: 1.6rem; margin-bottom: 1.1rem; }
+.ccard h3 { margin-bottom: .3rem; }
+.ccard p { color: var(--muted); margin: 0 0 .9rem; font-size: .96rem; }
+.ccard b { word-break: break-word; font-size: 1.02rem; }
+.ccard-wa { background: #25D366; border-color: #25D366; color: #06240f; }
+.ccard-wa .ccard-ico { background: #06240f; color: #25D366; }
+.ccard-wa p { color: #0b3a1b; }
+.form-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+.cform { background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: clamp(1.4rem, 3vw, 2.2rem); box-shadow: 0 24px 50px rgba(13,15,13,.06); }
+.cform h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: .4rem; }
+.cform .muted { font-size: 1rem; margin: 0 0 1.4rem; }
+.cform label { display: block; font-weight: 700; font-size: .92rem; margin-bottom: 1rem; }
+.cform input, .cform select, .cform textarea { display: block; width: 100%; margin-top: .4rem; padding: .8rem 1rem; border: 1.5px solid var(--line); border-radius: 12px; font: 500 1rem var(--body); background: #fafbf8; color: var(--ink); }
+[dir="rtl"] .cform input, [dir="rtl"] .cform select, [dir="rtl"] .cform textarea { font-family: 'Tajawal', sans-serif; }
+.cform input:focus, .cform select:focus, .cform textarea:focus { outline: 0; border-color: var(--ink); box-shadow: 0 0 0 4px rgba(184,245,0,.45); background: #fff; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-err { background: #fdecea; color: #a1281c; border-radius: 10px; padding: .6rem .9rem; font-weight: 600; margin: 0 0 1rem; }
+.form-note { display: block; margin-top: 1rem; color: var(--muted); }
+.btn-wa { background: #25D366; color: #06240f; }
+.btn-wa:hover { background: #3ee37c; }
+.quick { margin-top: 1.2rem; }
