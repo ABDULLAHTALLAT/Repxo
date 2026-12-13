@@ -114,4 +114,11 @@ return [
             ['bi-person-heart', 'Members', 'Carry the QR card, workouts, class bookings and diet plan on a phone, in their own language.'],
         ],
     ],
+    'bilingual' => [
+        'kicker' => 'English & Arabic',
+        'title' => 'Two languages. Zero compromise.',
+        'text' => 'Every screen exists in English and Arabic. The layout flips to right-to-left automatically, fonts switch to match, and your members’ names stay exactly as you typed them. English is the default; Arabic is one click away.',
+        'en_card' => ['English', 'Welcome back', 'Your subscription is active', 'LTR'],
+        'ar_card' => ['العربية', 'أهلاً بعودتك', 'اشتراكك ساري', 'RTL'],
+    ],
 ];
