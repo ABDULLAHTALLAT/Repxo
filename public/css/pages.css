@@ -93,3 +93,18 @@ a.ccard:hover { transform: translateY(-4px); border-color: var(--ink); box-shado
 .credit-link:hover { border-bottom-style: solid; }
 .foot-in a i { margin-inline-end: .35rem; color: var(--lime); }
 .skip { display: inline-block; }
+
+/* ---- Responsive ---- */
+@media (max-width: 1100px) { .aud-grid, .contact-cards { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 960px) {
+    .tour-row, .bi-grid, .story-grid, .designer, .form-grid { grid-template-columns: minmax(0, 1fr); }
+    .tour-row.flip .tour-copy { order: 0; }
+    .hero { min-height: 0; }
+}
+@media (max-width: 620px) {
+    .aud-grid, .contact-cards, .row2 { grid-template-columns: 1fr; }
+    .bi-cards { grid-template-columns: 1fr; }
+    .bi-card:last-child { transform: none; }
+    .wa-float { height: 56px; min-width: 56px; inset-inline-end: 14px; bottom: 14px; }
+    .foot-bot { flex-direction: column; }
+}
